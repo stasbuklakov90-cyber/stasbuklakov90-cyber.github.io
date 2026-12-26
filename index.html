@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Для тебя ❤️</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(#081e36,#321f50);color:#fff4e1;font-family:Georgia,serif;text-align:center;overflow:hidden}
+main{padding:24px;max-width:420px;position:relative;z-index:1}
+button{font:inherit;font-size:20px;border:0;border-radius:40px;padding:14px 28px;margin:8px;background:#e83e5c;color:#fff}
+#gift{font-size:110px;background:none}
+i{position:fixed;top:-30px;font-style:normal;animation:f linear infinite;pointer-events:none}
+@keyframes f{to{transform:translateY(110vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+<main>
+<h1>Я тебя люблю ❤️</h1>
+<p id="p">А почему, спрятано в подарке. Жми.</p>
+<button id="gift">🎁</button>
+<button id="more" hidden>Ещё одну причину</button>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const list=["Ты милая даже с собачьим носом 🐶","С тобой даже фигня превращается в прикол","Твой смех лучше любого плейлиста","Мандарины вкуснее, когда ты рядом 🍊","Ты мой главный подарок на Новый год 🎄","Хочу в 2027-й вместе с тобой ❤️"];
+let n=0;
+function rain(){for(let k=0;k<30;k++){const e=document.createElement('i');e.textContent=['❤️','❄️','✨'][k%3];e.style.left=Math.random()*100+'vw';e.style.animationDuration=4+Math.random()*5+'s';e.style.animationDelay=Math.random()*4+'s';document.body.appendChild(e)}}
+$('gift').onclick=()=>{$('gift').hidden=true;$('more').hidden=false;$('p').textContent='Вот мои причины. Листай.';rain()};
+$('more').onclick=()=>{$('p').textContent=list[n];n=(n+1)%list.length;$('more').textContent=n===0?'Давай сначала':'Ещё одну причину'};
+</script>
+</body>
+</html>
