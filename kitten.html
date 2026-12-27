@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Твой календарик ❤️</title>
+<style>
+body{margin:0;padding:20px;background:#1d1640;color:#fff4e1;font-family:Georgia,serif;text-align:center}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:420px;margin:auto}
+button{font:inherit;font-size:18px;border:0;border-radius:16px;padding:22px 0;background:#e83e5c;color:#fff}
+button:disabled{background:#3a3266;color:#948dbb}
+#card{max-width:420px;margin:20px auto;font-size:21px}
+#card img{width:100%;border-radius:20px}
+#card a{display:block;margin:14px;color:#ffd166}
+</style>
+</head>
+<body>
+<h1>Твой календарик ❤️</h1>
+<p>Новая дверца каждый день в 00:00</p>
+<div id="grid"></div>
+<div id="card"></div>
+<script>
+const days=[
+["Ты ассоциируешься у меня с песней Bruno Mars «Just the Way You Are» 🎵"],
+["Ты похожа на кошечку 🐱","cat"],
+["Твоя песня на сегодня: Ed Sheeran «Perfect» 🎶"],
+["Ты как котик: милая, даже когда вредничаешь 😼","cat"],
+["С тобой в голове играет The Beatles «Here Comes the Sun» ☀️"],
+["Хочу тебя обнимать, как тёплого кота 🧸","cat"],
+["Ты ассоциируешься с песней Harry Styles «Adore You» 💞"],
+["Это ты, когда хочешь внимания 🐈","cat"],
+["Про нас: Elvis Presley «Can't Help Falling in Love» ❤️"],
+["Ты мой самый любимый котёнок 🐾","cat"]
+];
+const start=new Date(2026,11,27);
+const grid=document.getElementById('grid'),card=document.getElementById('card');
+function draw(){
+grid.innerHTML='';
+days.forEach((d,i)=>{
+const date=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);
+const b=document.createElement('button');
+const open=new Date()>=date;
+b.textContent=(open?'':'🔒 ')+date.toLocaleDateString('ru-RU',{day:'numeric',month:'short'});
+b.disabled=!open;
+b.onclick=()=>show(i);
+grid.appendChild(b);
+});
+}
+function show(i){
+card.innerHTML='';
+const p=document.createElement('p');p.textContent=days[i][0];card.appendChild(p);
+const s=days[i][0].match(/[A-Za-z].*»/)||days[i][0].match(/«.+»/);
+if(s){
+const a=document.createElement('a');
+a.textContent='▶️ Послушать в VK';
+a.href='https://vk.com/audio?q='+encodeURIComponent(s[0]);
+a.target='_blank';
+card.appendChild(a);
+}
+if(days[i][1]){
+const img=new Image();img.alt='котик';
+img.onerror=()=>{img.replaceWith('🐱')};
+img.src=days[i][1]==='cat'?'https://cataas.com/cat?d='+i:days[i][1];
+card.appendChild(img);
+}
+card.scrollIntoView({behavior:'smooth'});
+}
+draw();
+setInterval(draw,30000);
+</script>
+</body>
+</html>
