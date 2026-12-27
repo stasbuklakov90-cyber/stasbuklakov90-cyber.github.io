@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -52,7 +53,7 @@ const p=document.createElement('p');p.textContent=days[i][0];card.appendChild(p)
 const s=days[i][0].match(/[A-Za-z].*»/)||days[i][0].match(/«.+»/);
 if(s){
 const a=document.createElement('a');
-a.textContent='▶️ Послушать';
+a.textContent='▶️ Послушать в Яндексе';
 a.href='https://music.yandex.ru/search?text='+encodeURIComponent(s[0]);
 a.target='_blank';
 card.appendChild(a);
