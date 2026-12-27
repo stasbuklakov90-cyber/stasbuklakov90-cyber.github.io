@@ -47,17 +47,28 @@ b.onclick=()=>show(i);
 grid.appendChild(b);
 });
 }
+function player(q){
+const box=document.createElement('div');card.appendChild(box);
+const full=document.createElement('a');
+full.textContent='Целиком на YouTube';
+full.href='https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+full.target='_blank';card.appendChild(full);
+const name='cb'+Date.now(),js=document.createElement('script');
+window[name]=r=>{
+const t=r.results[0];
+if(!t||!t.previewUrl){box.textContent='Отрывок не нашёлся';return}
+const au=document.createElement('audio');au.controls=true;au.src=t.previewUrl;au.style.width='100%';
+box.appendChild(au);
+};
+js.onerror=()=>{box.textContent='Плеер не загрузился'};
+js.src='https://itunes.apple.com/search?media=music&entity=song&limit=1&callback='+name+'&term='+encodeURIComponent(q);
+document.body.appendChild(js);
+}
 function show(i){
 card.innerHTML='';
 const p=document.createElement('p');p.textContent=days[i][0];card.appendChild(p);
-const s=days[i][0].match(/[A-Za-z].*»/)||days[i][0].match(/«.+»/);
-if(s){
-const a=document.createElement('a');
-a.textContent='▶️ Послушать в Яндексе';
-a.href='https://music.yandex.ru/search?text='+encodeURIComponent(s[0]);
-a.target='_blank';
-card.appendChild(a);
-}
+const s=days[i][0].match(/[A-Za-z].*»/);
+if(s)player(s[0].replace(/[«»]/g,''));
 if(days[i][1]){
 const img=new Image();img.alt='котик';
 img.onerror=()=>{img.replaceWith('🐱')};
